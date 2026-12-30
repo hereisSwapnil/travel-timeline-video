@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+# Private exports, map caches and rendered media
+*.[jJ][sS][oO][nN]
+!/assets/style.json
+tile_cache*/
+*.mp4
+*.mov
+*.jpg
+*.jpeg
+*.png
+*.zip

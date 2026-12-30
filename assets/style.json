@@ -1,0 +1,12 @@
+{
+  "title": "MY JOURNEY",
+  "city_radius_km": 38,
+  "city_zoom": 13.25,
+  "city_seconds": 4.4,
+  "return_seconds": 2.6,
+  "flight_seconds": 2.45,
+  "ground_seconds": 1.75,
+  "mint_bgr": [210, 250, 120],
+  "gold_bgr": [93, 201, 255],
+  "city_names": {}
+}
