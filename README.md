@@ -27,7 +27,7 @@ uv run --python 3.12 scripts/make.py --input "/path/to/Timeline.json" --year 202
 uv run --python 3.12 scripts/make.py --input "/path/to/location-history.json" --year 2026
 ```
 
-To use it in Codex, copy this repository into `~/.codex/skills/travel-timeline-video` and start a new session. Ask `$travel-timeline-video Make my travel video for 2026 from my Android phone.`
+This is a portable skill package. Add the repository to the skill or tools directory used by your agent, then invoke it by its skill name, `travel-timeline-video`, using that agent's normal skill syntax. The package does not require Codex and contains no agent-specific API calls.
 
 Use `--inspect` to check the itinerary without fetching satellite imagery. Use `--preview` for a contact sheet. See [SKILL.md](SKILL.md) for customization and troubleshooting.
 

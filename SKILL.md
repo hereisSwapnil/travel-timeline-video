@@ -3,9 +3,9 @@ name: travel-timeline-video
 description: Make a vertical travel video from a Google Maps Timeline Android or iOS JSON export, either pulled over authorized ADB or supplied as a local file. Use for year-in-review travel maps with cumulative routes, satellite city zooms and flight animation.
 ---
 
-# Timeline Video
+# Travel Timeline Video
 
-Use the bundled renderer as-is for the standard edit. Run from the user's output folder. Set SKILL to this skill's absolute directory. Keep personal files outside the skill.
+Use the bundled renderer as-is for the standard edit. Run from the user's output folder. Set `SKILL` to this package's absolute directory, or replace it with the equivalent skill-directory variable used by the host agent. Keep personal files outside the skill.
 
 ## Get the export
 
@@ -28,7 +28,7 @@ ADB copies one exported Android file. Never access private app storage, scan unr
 
 ## Make the video
 
-Check for [uv](https://docs.astral.sh/uv/getting-started/installation/) and, for phone import, [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools). The script declares its Python dependencies and includes an FFmpeg fallback. Use the requested year or omit the flag for the newest year in the export. Use one command.
+Check for [uv](https://docs.astral.sh/uv/getting-started/installation/) and, for phone import, [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools). The script declares its Python dependencies and includes an FFmpeg fallback. Use the requested year or omit the flag for the newest year in the export. Any agent that supports portable skill packages can load this folder and run the bundled script.
 
 ```sh
 uv run --python 3.12 "$SKILL/scripts/make.py" --adb --year 2026
