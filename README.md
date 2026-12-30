@@ -1,6 +1,6 @@
 # Timeline Video
 
-A Codex skill that turns an Android or iOS Google Maps Timeline export into a vertical travel film. Routes accumulate over time as the camera follows each trip. City close-ups include a miniature overview, visit counts and local distance.
+A portable skill that turns an Android or iOS Google Maps Timeline export into a vertical travel film. Routes accumulate over time as the camera follows each trip. City close-ups include a miniature overview, visit counts and local distance.
 
 ## Quick start
 
