@@ -16,7 +16,7 @@ If your agent supports skill names, invoke it as `travel-timeline-video`. The ex
 
 1. Open **Settings** → **Location** → **Location services** → **Timeline**.
 2. Tap **Export Timeline data** → **Continue**, choose a folder such as **Downloads**, then tap **Save**.
-3. Copy `Timeline.json` to your computer with USB, AirDrop, Google Drive or another file-transfer method. USB debugging is only needed when the agent supports automatic Android ADB import.
+3. Copy `Timeline.json` to your computer with USB, AirDrop, Google Drive or another file-transfer method.
 
 ### iPhone or iPad
 
@@ -35,10 +35,9 @@ The agent will read the export, detect the travel year, create the cumulative ro
 
 ## Advanced command-line use
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/). For automatic Android imports, also install [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools/). Run these commands from the repository and omit `--year` to use the newest available year.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/). Run these commands from the repository and omit `--year` to use the newest available year.
 
 ```sh
-uv run --python 3.12 scripts/make.py --adb --year 2026
 uv run --python 3.12 scripts/make.py --input "/path/to/Timeline.json" --year 2026
 uv run --python 3.12 scripts/make.py --input "/path/to/location-history.json" --year 2026
 ```
