@@ -1,4 +1,4 @@
 interface:
   display_name: "Timeline Video"
   short_description: "Turn Android Maps Timeline exports into travel films"
-  default_prompt: "Use $timeline-video to make a travel film from my Android Timeline."
+  default_prompt: "Use $travel-timeline-video to make a travel film from my Android Timeline."

@@ -1,5 +1,5 @@
 ---
-name: timeline-video
+name: travel-timeline-video
 description: Make a vertical travel video from a Google Maps Timeline Android JSON export, either pulled over authorized ADB or supplied as a local file. Use for year-in-review travel maps with cumulative routes, satellite city zooms and flight animation.
 ---
 

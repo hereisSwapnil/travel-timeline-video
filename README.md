@@ -15,7 +15,7 @@ uv run --python 3.12 scripts/make.py --adb --year 2026
 uv run --python 3.12 scripts/make.py --input "/path/to/Timeline.json" --year 2026
 ```
 
-To use it in Codex, copy this repository into `~/.codex/skills/timeline-video` and start a new session. Ask `$timeline-video Make my travel video for 2026 from my Android phone.`
+To use it in Codex, copy this repository into `~/.codex/skills/travel-timeline-video` and start a new session. Ask `$travel-timeline-video Make my travel video for 2026 from my Android phone.`
 
 Use `--inspect` to check the itinerary without fetching satellite imagery. Use `--preview` for a contact sheet. See [SKILL.md](SKILL.md) for customization and troubleshooting.
 
