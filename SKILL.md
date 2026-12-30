@@ -1,6 +1,6 @@
 ---
 name: travel-timeline-video
-description: Make a vertical travel video from a Google Maps Timeline Android JSON export, either pulled over authorized ADB or supplied as a local file. Use for year-in-review travel maps with cumulative routes, satellite city zooms and flight animation.
+description: Make a vertical travel video from a Google Maps Timeline Android or iOS JSON export, either pulled over authorized ADB or supplied as a local file. Use for year-in-review travel maps with cumulative routes, satellite city zooms and flight animation.
 ---
 
 # Timeline Video
@@ -9,12 +9,22 @@ Use the bundled renderer as-is for the standard edit. Run from the user's output
 
 ## Get the export
 
-If the user has supplied a file, use it directly. Otherwise, for an authorized Android import, have the owner complete these phone steps if needed.
+If the user has supplied a file, use it directly. Otherwise, have the owner export Timeline on their phone using one of these paths.
 
-1. In Android Settings open Location → Location services → Timeline → Export Timeline data. Continue and save **Timeline.json** in Downloads. Wait for completion.
-2. Enable USB debugging under Developer options. Connect with a data cable, unlock the phone, and approve debugging only for the intended computer. The user can turn debugging off after import.
+### Android
 
-ADB copies one exported file. Never access private app storage, scan unrelated files, root the device or delete the phone copy. Use the requested device. For multiple phones run `adb devices` and use `--serial SERIAL` for the selected one. If uncertain, ask which phone. Use `--remote "/sdcard/Download/Timeline (1).json"` for a renamed export. Documents is also supported.
+1. Open Android **Settings** → **Location** → **Location services** → **Timeline**.
+2. Tap **Export Timeline data** → **Continue**, choose **Downloads** or another storage location, then tap **Save**. Wait for the “Export complete” notification. The file is usually `Timeline.json`.
+3. For automatic import, enable **USB debugging** under Developer options. Connect with a data cable, unlock the phone, and approve debugging only for the intended computer. The user can turn debugging off after import.
+
+### iPhone or iPad
+
+1. Open the **Google Maps** app → tap the profile picture or initial → **Settings** → **Location & Privacy**.
+2. Tap **Export Timeline data**. In some Google Maps versions this appears under **Personal content** → **Location settings**.
+3. On the iOS share sheet tap **Save to Files**, choose a location such as iCloud Drive or On My iPhone, then tap **Save**. The file is usually named `location-history.json`.
+4. Copy that JSON file to the computer with AirDrop, iCloud Drive, USB, or another method, then use `--input`.
+
+ADB copies one exported Android file. Never access private app storage, scan unrelated files, root the device or delete the phone copy. Use the requested device. For multiple phones run `adb devices` and use `--serial SERIAL` for the selected one. If uncertain, ask which phone. Use `--remote "/sdcard/Download/Timeline (1).json"` for a renamed export. Documents is also supported.
 
 ## Make the video
 
@@ -23,6 +33,7 @@ Check for [uv](https://docs.astral.sh/uv/getting-started/installation/) and, for
 ```sh
 uv run --python 3.12 "$SKILL/scripts/make.py" --adb --year 2026
 uv run --python 3.12 "$SKILL/scripts/make.py" --input "/path/to/Timeline.json" --year 2026
+uv run --python 3.12 "$SKILL/scripts/make.py" --input "/path/to/location-history.json" --year 2026
 ```
 
 The export stays local. Explain before rendering that Esri receives satellite tile requests revealing approximate map areas. City names come from offline GeoNames data. The default temporary folder holds the pulled JSON, job and imagery until the command exits. The original phone or local file is unchanged. Do not publish or share the movie without authorization.
